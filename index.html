@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f172a" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
+<title>CineMatch España — Películas y Series</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=YUInitPS7HbTAPreh8pMyunpo3T59nTr86XrsmFR7pMUZBL-dOQp-o3QHQpitLaVpc6i4rf0b9ss3WAqG1JZLscik-atXkRQTx7LrktjLkKV_FNTL4jNkXSzL3I0AypCQQPiEf01wafXouID_Nz9vQEH0lF6dr6ceG91DKtPQcZcy5OW1ezRnbrDXOspj5JP_yWzGwkDXNmfIoEav2PGRYL4zL2LJaa02XM-0jDNEZRx57kc2XN-u7oV18_KrfthfcP1i_VvV8_PCZy405z535U5XY1ffp0W2UhDOQPaaf3Xbek_sx68hVs4bkII-Rhm" charset="UTF-8"></script><style>
+:root {
+  --bg: #0b1120; --bg-card: #111827; --bg-elevated: #1e293b; --border: #334155;
+  --text: #f1f5f9; --muted: #94a3b8; --accent: #f59e0b; --green: #10b981;
+  --blue: #3b82f6; --red: #ef4444; --purple: #8b5cf6;
+  --netflix: #e50914; --movistar: #00a9e0; --orange: #ff7900;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+  padding-bottom: calc(48px + var(--safe-bottom));
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+@supports (min-height: 100dvh) { body { min-height: 100dvh; } }
+
+header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(11, 17, 32, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: calc(12px + var(--safe-top)) 16px 12px;
+  padding-left: calc(16px + var(--safe-left));
+  padding-right: calc(16px + var(--safe-right));
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  display: grid; place-items: center; font-weight: 800;
+  color: #0b1120; font-size: 16px; flex-shrink: 0;
+}
+.brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+.brand span { font-size: 0.72rem; color: var(--muted); display: block; margin-top: -2px; }
+.status-pill {
+  font-size: 0.75rem; padding: 4px 10px; border-radius: 999px;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  color: var(--muted); white-space: nowrap;
+}
+.status-pill.live { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+
+.container {
+  max-width: 1200px; margin: 0 auto;
+  padding: 16px;
+  padding-left: calc(16px + var(--safe-left));
+  padding-right: calc(16px + var(--safe-right));
+}
+
+.tabs {
+  display: flex; gap: 6px; overflow-x: auto;
+  padding-bottom: 6px; margin-bottom: 14px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0; background: var(--bg-card); color: var(--muted);
+  border: 1px solid var(--border); padding: 10px 16px;
+  border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; scroll-snap-align: start;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  min-height: 44px;
+  transition: background 0.15s, color 0.15s;
+}
+.tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+
+.filters-header { display: none; margin-bottom: 10px; }
+.filters-toggle {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text); border-radius: 10px; padding: 12px 14px;
+  font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  min-height: 44px; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+}
+.filters-toggle .chevron { transition: transform 0.2s; color: var(--muted); }
+.filters-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+.filters-bar {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px; margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 10px; align-items: end;
+}
+
+.field label {
+  display: block; font-size: 0.72rem; color: var(--muted);
+  margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.field input, .field select {
+  width: 100%; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 10px; font-size: 16px;
+  outline: none; min-height: 44px;
+  touch-action: manipulation;
+}
+.field input:focus, .field select:focus { border-color: var(--accent); }
+
+.type-toggle {
+  display: flex; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px; padding: 2px;
+  min-height: 44px;
+}
+.type-toggle button {
+  flex: 1; border: none; background: transparent; color: var(--muted);
+  font-size: 0.82rem; font-weight: 600; padding: 8px 6px;
+  border-radius: 6px; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  min-height: 38px;
+}
+.type-toggle button.active { background: var(--bg-elevated); color: var(--text); }
+
+.stats-row {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  font-size: 0.8rem; color: var(--muted);
+  align-items: center; justify-content: space-between;
+}
+.kw-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin-bottom: 14px; font-size: 0.75rem; color: var(--muted);
+}
+.kw-chip {
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text); border-radius: 999px; padding: 3px 9px;
+  cursor: pointer; font-size: 0.74rem;
+}
+.kw-chip.pos { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+.kw-chip.neg { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+.kw-chip:hover { border-color: var(--accent); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+.card-top { display: flex; gap: 12px; padding: 12px; }
+.poster {
+  width: 78px; height: 116px; border-radius: 8px; object-fit: cover;
+  background: var(--bg-elevated); flex-shrink: 0;
+  display: grid; place-items: center; font-size: 1.5rem;
+}
+.card-meta { flex: 1; min-width: 0; }
+.card-title {
+  font-size: 0.98rem; font-weight: 700; line-height: 1.25;
+  margin-bottom: 4px; overflow-wrap: break-word;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.badge {
+  font-size: 0.67rem; font-weight: 700; padding: 2px 6px;
+  border-radius: 5px; background: var(--bg-elevated); color: var(--text);
+  white-space: nowrap;
+}
+.badge.movie { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+.badge.tv { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; }
+.badge.rating { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+.badge.match { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+.badge.scifi { background: rgba(6, 182, 212, 0.22); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.4); }
+.badge.fantasy { background: rgba(217, 70, 239, 0.2); color: #f0abfc; }
+.badge.free { background: rgba(16, 185, 129, 0.12); color: #86efac; border: 1px solid rgba(16, 185, 129, 0.35); }
+.badge.rent { background: rgba(239, 68, 68, 0.12); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+.badge.age { background: rgba(148, 163, 184, 0.18); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
+.badge.p-netflix { background: rgba(229, 9, 20, 0.2); color: #fca5a5; }
+.badge.p-movistar { background: rgba(0, 169, 224, 0.2); color: #7dd3fc; }
+.badge.p-orange { background: rgba(255, 121, 0, 0.2); color: #fdba74; }
+
+.card-sub { font-size: 0.75rem; color: var(--muted); margin-bottom: 5px; }
+.card-overview {
+  font-size: 0.78rem; color: #cbd5e1;
+  display: -webkit-box; -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.card-actions {
+  border-top: 1px solid var(--border); padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 6px; margin-top: auto;
+  background: rgba(15, 23, 42, 0.5);
+}
+.btn-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.btn-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.act-btn {
+  border: 1px solid var(--border); background: var(--bg-card);
+  color: var(--muted); border-radius: 7px; padding: 8px 4px;
+  font-size: 0.72rem; font-weight: 600; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  min-height: 40px;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.act-btn:active { transform: scale(0.97); }
+.act-btn:hover { color: var(--text); border-color: #64748b; }
+.act-btn.active-loved { background: rgba(16, 185, 129, 0.22); border-color: var(--green); color: #6ee7b7; }
+.act-btn.active-liked { background: rgba(59, 130, 246, 0.22); border-color: var(--blue); color: #93c5fd; }
+.act-btn.active-disliked { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fca5a5; }
+.act-btn.active-watched { background: rgba(148, 163, 184, 0.22); border-color: #94a3b8; color: #e2e8f0; }
+.act-btn.warn:hover { border-color: #f59e0b; color: #fcd34d; }
+
+.panel {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px; max-width: 820px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.panel h2 { font-size: 1.08rem; }
+.panel p { font-size: 0.85rem; color: var(--muted); }
+.panel hr { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 12px;
+}
+
+.orange-pack-info {
+  background: var(--bg); border: 1px solid rgba(255, 121, 0, 0.45);
+  border-radius: 10px; padding: 12px; font-size: 0.8rem; color: #e2e8f0;
+}
+.orange-pack-info strong { color: #fdba74; display: block; margin-bottom: 6px; }
+.orange-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.orange-tag {
+  background: rgba(255, 121, 0, 0.14); border: 1px solid rgba(255, 121, 0, 0.3);
+  color: #fed7aa; border-radius: 6px; padding: 2px 7px; font-size: 0.72rem;
+}
+
+.primary-btn {
+  background: var(--accent); color: #0b1120; border: none;
+  border-radius: 9px; padding: 12px 16px; font-weight: 700;
+  font-size: 0.88rem; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  min-height: 44px;
+}
+.secondary-btn {
+  background: var(--bg-elevated); color: var(--text);
+  border: 1px solid var(--border); border-radius: 9px;
+  padding: 12px 14px; font-weight: 600; font-size: 0.85rem;
+  cursor: pointer; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+  min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.checkbox-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.86rem; cursor: pointer; min-height: 44px;
+}
+.checkbox-row input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(18px + var(--safe-bottom));
+  background: #1e293b; border: 1px solid var(--accent);
+  color: var(--text); padding: 10px 18px; border-radius: 10px;
+  font-size: 0.84rem; font-weight: 600; z-index: 100;
+  display: none; max-width: calc(100vw - 32px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.empty {
+  grid-column: 1 / -1; text-align: center; padding: 40px 16px;
+  color: var(--muted); background: var(--bg-card);
+  border: 1px dashed var(--border); border-radius: 14px;
+  font-size: 0.9rem;
+}
+.empty .secondary-btn {
+  display: inline-flex; margin-top: 12px;
+  width: 100%; max-width: 260px;
+}
+
+#gridSentinel { height: 1px; }
+
+body.settings-mode .filters-header,
+body.settings-mode .filters-bar,
+body.settings-mode .stats-row,
+body.settings-mode .kw-bar,
+body.settings-mode .grid { display: none !important; }
+.settings-panel { display: none; }
+body.settings-mode .settings-panel { display: flex; }
+
+@media (max-width: 640px) {
+  .filters-header { display: block; }
+  .filters-bar { display: none; }
+  .filters-bar.open { display: grid; }
+  .brand span { display: none; }
+  .status-pill { font-size: 0.7rem; padding: 3px 8px; }
+  .card-title { font-size: 1rem; }
+  .card-overview { font-size: 0.85rem; }
+  .card-sub { font-size: 0.8rem; }
+  .badge { font-size: 0.72rem; }
+}
+
+@media (max-width: 480px) {
+  .btn-row { grid-template-columns: 1fr 1fr; }
+  .act-btn { min-height: 44px; font-size: 0.78rem; padding: 10px 6px; }
+  .poster { width: 64px; height: 96px; }
+  .card-top { padding: 10px; gap: 10px; }
+  .panel { padding: 14px; }
+  .panel-grid { grid-template-columns: 1fr; }
+  .btn-group > * { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">CM</div>
+      <div>
+        <h1>CineMatch España</h1>
+        <span>Netflix · Movistar Plus+ · Orange TV</span>
+      </div>
+    </div>
+    <div id="statusPill" class="status-pill">Modo Demo local</div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs" id="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="recs" role="tab">Recomendaciones</button>
+    <button class="tab-btn" data-tab="explore" role="tab">Explorar catálogo</button>
+    <button class="tab-btn" data-tab="hidden" role="tab">Ocultas</button>
+    <button class="tab-btn" data-tab="settings" role="tab">Configuración</button>
+  </nav>
+
+  <div class="filters-header">
+    <button id="filtersToggle" class="filters-toggle" aria-expanded="false" aria-controls="filtersBar">
+      <span>Filtros y búsqueda</span>
+      <span class="chevron" aria-hidden="true">▼</span>
+    </button>
+  </div>
+
+  <section id="filtersBar" class="filters-bar">
+    <div class="field">
+      <label>Tipo</label>
+      <div class="type-toggle" id="typeToggle">
+        <button type="button" data-type="all" class="active">Ambas</button>
+        <button type="button" data-type="movie">Películas</button>
+        <button type="button" data-type="tv">Series</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Plataforma</label>
+      <select id="platformFilter">
+        <option value="all">Todas</option>
+        <option value="netflix">Netflix España</option>
+        <option value="movistar">Movistar Plus+</option>
+        <option value="orange">Orange TV (unidad)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Género</label>
+      <select id="genreFilter">
+        <option value="all">Todos los géneros</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Año / Época</label>
+      <select id="yearFilter">
+        <option value="all">Todas las fechas</option>
+        <option value="2020+">2020 – Actualidad</option>
+        <option value="2010s">2010 – 2019</option>
+        <option value="2000s">2000 – 2009</option>
+        <option value="1990s">1990 – 1999</option>
+        <option value="pre1990">Clásicas (antes de 1990)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Ordenar</label>
+      <select id="sortFilter">
+        <option value="hybrid">Recomendado (Perfil + Nota)</option>
+        <option value="rating">Puntuación</option>
+        <option value="match">Afinidad</option>
+        <option value="year">Recientes</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Buscar</label>
+      <input id="searchInput" type="search" inputmode="search"
+             autocomplete="off" autocorrect="off" spellcheck="false"
+             placeholder="Título o sinopsis..." />
+    </div>
+  </section>
+
+  <div id="statsRow" class="stats-row"></div>
+  <div id="kwProfileBar" class="kw-bar" aria-label="Palabras clave del perfil"></div>
+  <section id="contentGrid" class="grid">
+    <div class="empty">Cargando catálogo...</div>
+  </section>
+  <div id="gridSentinel" aria-hidden="true"></div>
+
+  <section id="settingsPanel" class="panel settings-panel">
+    <h2>Conexión en directo (TMDB + OMDb opcional)</h2>
+    <p><strong>Orange TV funciona como una única unidad:</strong> agrupa automáticamente todo el catálogo incluido en la plataforma junto con los títulos asociados a sus canales de cine, series y TDT.</p>
+    <div class="orange-pack-info">
+      <strong>Canales integrados dentro de la unidad Orange TV</strong>
+      <div class="orange-tags" id="orangeChannelsList"></div>
+    </div>
+    <div class="field">
+      <label>Clave de API TMDB (v3 auth o Token v4)</label>
+      <input id="tmdbKeyInput" type="password" autocomplete="off"
+             placeholder="Pega aquí tu API Key de TMDB" />
+    </div>
+    <div class="field">
+      <label>Clave de API OMDb (opcional)</label>
+      <input id="omdbKeyInput" type="password" autocomplete="off"
+             placeholder="Opcional: API Key de omdbapi.com" />
+    </div>
+    <div class="panel-grid">
+      <div class="field">
+        <label>Máx. páginas por plataforma y tipo</label>
+        <select id="maxPagesSelect">
+          <option value="5">5 (~100 títulos/tipo)</option>
+          <option value="15">15 (~300 títulos/tipo)</option>
+          <option value="30">30 (~600 títulos/tipo)</option>
+          <option value="75">75 (~1.500 títulos/tipo)</option>
+          <option value="500">Todo lo disponible</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Mínimo de votos</label>
+        <select id="minVotesSelect">
+          <option value="0">0 (catálogo completo)</option>
+          <option value="10">10 votos</option>
+          <option value="50">50 votos</option>
+          <option value="150">150 votos</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Actualizar cada (días)</label>
+        <input id="updateDaysInput" type="number" min="1" max="30" value="7"
+               inputmode="numeric" />
+      </div>
+    </div>
+    <label class="checkbox-row">
+      <input id="freeOnlyToggle" type="checkbox" checked />
+      <span>Solo catálogo incluido en suscripción (excluir alquiler/compra)</span>
+    </label>
+    <div class="btn-group">
+      <button id="saveSettingsBtn" class="primary-btn">Guardar configuración</button>
+      <button id="syncBtn" class="secondary-btn">Actualizar catálogo</button>
+      <button id="cancelSyncBtn" class="secondary-btn" style="display:none;">Detener descarga</button>
+    </div>
+    <p id="syncLog" style="font-size:0.82rem;"></p>
+    <hr />
+    <h2>Copia de seguridad</h2>
+    <div class="btn-group">
+      <button id="exportBtn" class="secondary-btn">Exportar JSON</button>
+      <label class="secondary-btn">
+        Importar JSON
+        <input id="importInput" type="file" accept="application/json" style="display:none;" />
+      </label>
+      <button id="clearCacheBtn" class="secondary-btn">Restaurar demo</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "cinematch_es_v6";
+const IDB_NAME = "cinematch_db";
+const IDB_STORE = "catalog";
+const IDB_KEY = "main_catalog";
+const TMDB_IMG = "https://image.tmdb.org/t/p/w342";
+const PAGE_SIZE = 30;
+
+const ORANGE_TV_CHANNELS = [
+  "La 1 / TVE","La 2","Antena 3","Cuatro","Telecinco","laSexta","RTVE Play",
+  "Atreseries","Neox","Nova","Mega","FDF","Divinity","Energy","Be Mad",
+  "TRECE","Ten","DMAX","Veo7","La Séptima","DKISS",
+  "Squirrel","Squirrel Dos","Canal Hollywood","TCM","SOMOS","AMC","SundanceTV",
+  "DARK","Runtime","BOM Cine",
+  "TPA / TPA HD"
+];
+const ORANGE_TMDB_PROVIDERS = [1094, 541];
+
+const GENRE_MAP = {
+  28:"Acción",12:"Aventura",16:"Animación",35:"Comedia",80:"Crimen",99:"Documental",
+  18:"Drama",10751:"Familia",14:"Fantasía",36:"Historia",27:"Terror",10402:"Música",
+  9648:"Misterio",10749:"Romance",878:"Ciencia ficción",53:"Thriller",10752:"Bélica",
+  37:"Western",10759:"Acción y aventura",10768:"Guerra y política",
+  10762:"Infantil",10763:"Noticias",10764:"Reality",10766:"Telenovela",10767:"Talk show"
+};
+const AGE_RANK = { "TP":0,"7":7,"12":12,"16":16,"18":18,"NR":-1 };
+
+function escapeHtml(str) {
+  if (str == null) return "";
+  return String(str).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function isPlainObject(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+function parseIntOr(v, fallback, min, max) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  if (min !== undefined && n < min) return min;
+  if (max !== undefined && n > max) return max;
+  return Math.round(n);
+}
+function debounce(fn, ms) {
+  let t;
+  return function(...args) { clearTimeout(t); t = setTimeout(() => fn.apply(this, args), ms); };
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("IndexedDB no disponible"));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbGetCatalog() {
+  try {
+    const db = await openDB();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+      req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : null);
+      req.onerror = () => reject(req.error);
+    });
+  } catch { return null; }
+}
+async function idbSetCatalog(list) {
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(list, IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    return true;
+  } catch (err) {
+    console.warn("No se pudo guardar en IndexedDB:", err);
+    return false;
+  }
+}
+
+function normalizeCert(rawCert) {
+  if (!rawCert) return "NR";
+  const c = String(rawCert).trim().toUpperCase();
+  if (["TP","APTA","G","ALL","0","U"].includes(c)) return "TP";
+  if (["7","7A","PG","TV-Y7","TV-PG"].includes(c)) return "7";
+  if (["12","13","PG-13","TV-14","12A"].includes(c)) return "12";
+  if (["16","15","R","TV-MA","NC-17"].includes(c)) return "16";
+  if (["18","X","18+"].includes(c)) return "18";
+  return "NR";
+}
+function inferAgeFromItem(item) {
+  if (item.ageRating && AGE_RANK[item.ageRating] !== undefined) return item.ageRating;
+  const genres = item.genres || [];
+  if (item.adult) return "18";
+  if (genres.includes("Familia")) return "TP";
+  if (genres.includes("Terror")) return "16";
+  if (genres.includes("Crimen") || genres.includes("Thriller")) return "12";
+  return "NR";
+}
+function matchesAgeFilter(item, filterVal) {
+  if (!filterVal || filterVal === "all") return true;
+  const cert = inferAgeFromItem(item);
+  const rank = AGE_RANK[cert];
+  if (filterVal === "12+") return rank >= 12;
+  if (filterVal === "16+") return rank >= 16;
+  if (filterVal === "18+") return rank >= 18;
+  return cert === filterVal;
+}
+
+function getDemoCatalog() {
+  return [
+    { id:"m-27205",mediaType:"movie",title:"Origen (Inception)",year:2010,ageRating:"12",rating:8.8,voteCount:36000,ratingSource:"IMDb",genres:["Ciencia ficción","Thriller","Acción"],platforms:["netflix","movistar","orange"],free:true,overview:"Un ladrón que roba secretos a través del subconsciente acepta el encargo inverso.",poster:"" },
+    { id:"m-157336",mediaType:"movie",title:"Interstellar",year:2014,ageRating:"12",rating:8.7,voteCount:35000,ratingSource:"IMDb",genres:["Ciencia ficción","Drama"],platforms:["netflix","orange"],free:true,overview:"Exploradores viajan a través de un agujero de gusano para asegurar el futuro humano.",poster:"" },
+    { id:"m-329865",mediaType:"movie",title:"La llegada",year:2016,ageRating:"7",rating:7.9,voteCount:17500,ratingSource:"IMDb",genres:["Ciencia ficción","Misterio"],platforms:["netflix","movistar","orange"],free:true,overview:"Una lingüista intenta comunicarse con extraterrestres antes de un conflicto global.",poster:"" },
+    { id:"m-372058",mediaType:"movie",title:"Your Name",year:2016,ageRating:"7",rating:8.4,voteCount:11000,ratingSource:"IMDb",genres:["Animación","Fantasía","Drama"],platforms:["netflix","orange"],free:true,overview:"Dos jóvenes desconocidos intercambian sus cuerpos al dormir.",poster:"" },
+    { id:"m-496243",mediaType:"movie",title:"Parásitos",year:2019,ageRating:"16",rating:8.5,voteCount:18000,ratingSource:"IMDb",genres:["Drama","Thriller"],platforms:["movistar","orange"],free:true,overview:"Una familia humilde se infiltra en el hogar de una familia adinerada.",poster:"" },
+    { id:"t-1396",mediaType:"tv",title:"Breaking Bad",year:2008,ageRating:"16",rating:9.5,voteCount:14000,ratingSource:"IMDb",genres:["Drama","Crimen"],platforms:["netflix","orange"],free:true,overview:"Un profesor de química se adentra en la fabricación de metanfetamina.",poster:"" },
+    { id:"t-70593",mediaType:"tv",title:"Kingdom",year:2019,ageRating:"18",rating:8.3,voteCount:2500,ratingSource:"IMDb",genres:["Terror","Misterio"],platforms:["netflix","orange"],free:true,overview:"Un príncipe heredero investiga una plaga en la Corea Joseon.",poster:"" },
+    { id:"t-70523",mediaType:"tv",title:"Dark",year:2017,ageRating:"16",rating:8.7,voteCount:7500,ratingSource:"IMDb",genres:["Ciencia ficción","Misterio"],platforms:["netflix","orange"],free:true,overview:"La desaparición de dos niños revela secretos y viajes en el tiempo.",poster:"" },
+    { id:"t-71912",mediaType:"tv",title:"The Witcher",year:2019,ageRating:"18",rating:8.0,voteCount:5800,ratingSource:"IMDb",genres:["Fantasía","Aventura"],platforms:["netflix","orange"],free:true,overview:"Un cazador de monstruos busca su lugar en un mundo turbulento.",poster:"" }
+  ];
+}
+
+function normalizeGenres(rawGenreIds, existingGenres) {
+  const out = new Set();
+  if (Array.isArray(existingGenres)) {
+    existingGenres.forEach(g => {
+      if (g === "Sci-Fi y fantasía") { out.add("Ciencia ficción"); out.add("Fantasía"); }
+      else if (g) out.add(g);
+    });
+  }
+  if (Array.isArray(rawGenreIds)) {
+    rawGenreIds.forEach(id => {
+      if (id === 10765) { out.add("Ciencia ficción"); out.add("Fantasía"); }
+      else if (GENRE_MAP[id]) out.add(GENRE_MAP[id]);
+    });
+  }
+  return Array.from(out);
+}
+
+function sanitizeItem(item) {
+  if (!isPlainObject(item)) return null;
+  return {
+    id: String(item.id || ""),
+    mediaType: item.mediaType === "tv" ? "tv" : "movie",
+    title: typeof item.title === "string" && item.title ? item.title : "Sin título",
+    year: Number.isFinite(item.year) ? item.year : 0,
+    rating: Number.isFinite(item.rating) ? item.rating : 0,
+    voteCount: Number.isFinite(item.voteCount) ? Math.max(0, Math.round(item.voteCount)) : 0,
+    ratingSource: typeof item.ratingSource === "string" ? item.ratingSource : "TMDB",
+    ageRating: typeof item.ageRating === "string" ? item.ageRating : undefined,
+    genres: normalizeGenres(null, item.genres),
+    platforms: Array.isArray(item.platforms) ? item.platforms.filter(p => typeof p === "string") : [],
+    free: item.free !== false,
+    overview: typeof item.overview === "string" ? item.overview : "",
+    poster: typeof item.poster === "string" ? item.poster : ""
+  };
+}
+
+function sanitizeState(rawData) {
+  const def = defaultState();
+  const d = isPlainObject(rawData) ? rawData : {};
+  const next = { ...def, ...d };
+  next.ratings = isPlainObject(d.ratings) ? d.ratings : {};
+  next.hidden = isPlainObject(d.hidden) ? d.hidden : {};
+  next.maxPages = parseIntOr(next.maxPages, 30, 1, 500);
+  next.minVotes = parseIntOr(next.minVotes, 10, 0, 10000);
+  next.updateDays = parseIntOr(next.updateDays, 7, 1, 30);
+  next.freeOnly = Boolean(next.freeOnly);
+  next.tmdbKey = typeof next.tmdbKey === "string" ? next.tmdbKey : "";
+  next.omdbKey = typeof next.omdbKey === "string" ? next.omdbKey : "";
+  next.search = typeof next.search === "string" ? next.search : "";
+  if (Array.isArray(d.catalog) && d.catalog.length) {
+    const clean = d.catalog.map(sanitizeItem).filter(Boolean);
+    next.catalog = clean.length ? clean : getDemoCatalog();
+  } else {
+    next.catalog = getDemoCatalog();
+  }
+  return next;
+}
+
+function defaultState() {
+  return {
+    tab:"recs", typeFilter:"all", platformFilter:"all", genreFilter:"all", yearFilter:"all",
+    sortFilter:"hybrid", search:"",
+    tmdbKey:"", omdbKey:"", maxPages:30, minVotes:10, updateDays:7,
+    freeOnly:true, lastSync:null, ratings:{}, hidden:{},
+    catalog: getDemoCatalog()
+  };
+}
+
+function loadStateSync() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem("cinematch_es_v5")
+      || localStorage.getItem("cinematch_es_v4")
+      || localStorage.getItem("cinematch_es_v3")
+      || localStorage.getItem("cinematch_es_v2");
+    if (!raw) return defaultState();
+    return sanitizeState(JSON.parse(raw));
+  } catch { return defaultState(); }
+}
+
+let state = loadStateSync();
+let syncAbort = null;
+
+function saveMetaState() {
+  try {
+    const meta = { ...state };
+    delete meta.catalog;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(meta));
+  } catch (err) {
+    console.error("Error guardando meta en localStorage:", err);
+    showToast("Aviso: no se pudieron guardar los ajustes");
+  }
+}
+
+async function saveState(includeCatalog = false) {
+  saveMetaState();
+  if (!includeCatalog) return { catalogSaved: "none" };
+  const ok = await idbSetCatalog(state.catalog);
+  if (ok) {
+    try { localStorage.removeItem(STORAGE_KEY + "_cat"); } catch {}
+    return { catalogSaved: "indexeddb" };
+  }
+  try {
+    const compact = state.catalog.map(i => ({ ...i, overview: (i.overview || "").slice(0, 180) }));
+    localStorage.setItem(STORAGE_KEY + "_cat", JSON.stringify(compact));
+    return { catalogSaved: "localstorage" };
+  } catch {
+    showToast("Aviso: espacio lleno al guardar catálogo (valoraciones sí guardadas)");
+    return { catalogSaved: "none" };
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.style.display = "none", 2800);
+}
+
+function platformLabel(p) {
+  return p === "netflix" ? "Netflix" : p === "movistar" ? "Movistar+" : p === "orange" ? "Orange TV" : p;
+}
+
+let _affinityCache = null;
+let _affinityCacheKey = null;
+let _filtersPopulated = false;
+
+const STOPWORDS_ES = new Set([
+  "para","como","pero","sobre","entre","desde","hasta","donde","cuando","quien","cual","todo","toda","todos","todas",
+  "este","esta","estos","estas","ese","esa","esos","esas","aquel","aqui","alli","muy","mas","menos","solo","tambien",
+  "pero","sino","porque","aunque","mientras","durante","antes","despues","bajo","contra","hacia","segun","tras","unos",
+  "unas","uno","una","del","las","los","que","con","por","sin","sus","era","fue","son","ser","estar","tiene","tienen",
+  "habia","puede","pueden","hacer","hace","cada","otro","otra","otros","otras","mismo","misma","vida","mundo","nuevo",
+  "nueva","gran","parte","algo","nada","todo","ella","ellos","ellas","nos","vos","tus","mis","via","suyo","suya","historia"
+]);
+
+const _kwCache = new Map();
+function extractKeywords(item) {
+  const cacheKey = item.id || `${item.title || ""}|${(item.overview || "").slice(0, 60)}`;
+  if (_kwCache.has(cacheKey)) return _kwCache.get(cacheKey);
+  const text = `${item.title || ""} ${item.overview || ""}`
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const tokens = text.split(/[^a-z0-9]+/);
+  const out = new Set();
+  for (const t of tokens) {
+    if (t.length >= 4 && !STOPWORDS_ES.has(t)) out.add(t);
+  }
+  const arr = Array.from(out);
+  if (_kwCache.size > 20000) _kwCache.clear();
+  _kwCache.set(cacheKey, arr);
+  return arr;
+}
+
+function buildUserProfile() {
+  const key = JSON.stringify(state.ratings) + "|" + JSON.stringify(state.hidden) + "|" + state.catalog.length + "|" + (state.lastSync || "");
+  if (_affinityCache && _affinityCacheKey === key) return _affinityCache;
+
+  const genreScores = {};
+  const keywordScores = {};
+  const typeScores = { movie: 0, tv: 0 };
+  let yearSum = 0, yearWeight = 0;
+  let ageSum = 0, ageWeight = 0;
+  let ratingSum = 0, ratingCount = 0;
+  let hasVotes = false;
+
+  for (const item of state.catalog) {
+    if (Number.isFinite(item.rating) && item.rating > 0) {
+      ratingSum += item.rating;
+      ratingCount++;
+      if ((item.voteCount || 0) > 0) hasVotes = true;
+    }
+    const r = state.ratings[item.id];
+    const h = state.hidden[item.id];
+    const genres = item.genres || [];
+    const genreShare = genres.length ? 1 / Math.sqrt(genres.length) : 0;
+
+    if (r === "loved" || r === "liked" || r === "disliked") {
+      const delta = r === "loved" ? 3.0 : r === "liked" ? 1.2 : -2.6;
+      for (const g of genres) {
+        genreScores[g] = (genreScores[g] || 0) + delta * genreShare;
+      }
+      const kws = extractKeywords(item);
+      const kwShare = kws.length ? delta / Math.sqrt(kws.length) : 0;
+      for (const kw of kws) {
+        keywordScores[kw] = (keywordScores[kw] || 0) + kwShare;
+      }
+      typeScores[item.mediaType] = (typeScores[item.mediaType] || 0) + delta * 0.4;
+      if (r === "loved" || r === "liked") {
+        const w = r === "loved" ? 2 : 1;
+        if (item.year > 1900) { yearSum += item.year * w; yearWeight += w; }
+        const ageRank = AGE_RANK[inferAgeFromItem(item)];
+        if (ageRank >= 0) { ageSum += ageRank * w; ageWeight += w; }
+      }
+    } else if (r === "watched") {
+      // Señal implícita suave de formato y época
+      typeScores[item.mediaType] = (typeScores[item.mediaType] || 0) + 0.15;
+      if (item.year > 1900) { yearSum += item.year * 0.4; yearWeight += 0.4; }
+    } else if (h === "not_interested") {
+      // Penalización suave si el usuario la descartó por falta de interés
+      for (const g of genres) {
+        genreScores[g] = (genreScores[g] || 0) - 0.55 * genreShare;
+      }
+      const kws = extractKeywords(item);
+      const kwShare = kws.length ? -0.35 / Math.sqrt(kws.length) : 0;
+      for (const kw of kws) {
+        keywordScores[kw] = (keywordScores[kw] || 0) + kwShare;
+      }
+    }
+  }
+
+  const profile = {
+    genreScores,
+    keywordScores,
+    typeScores,
+    avgYear: yearWeight > 0 ? yearSum / yearWeight : null,
+    avgAge: ageWeight > 0 ? ageSum / ageWeight : null,
+    catalogMean: ratingCount > 0 ? ratingSum / ratingCount : 6.8,
+    hasVotes
+  };
+  _affinityCache = profile;
+  _affinityCacheKey = key;
+  return profile;
+}
+
+function calcBayesianRating(item, profile) {
+  const R = Number.isFinite(item.rating) ? item.rating : 0;
+  const v = Number.isFinite(item.voteCount) ? item.voteCount : 0;
+  const C = profile.catalogMean || 6.8;
+  // Si el catálogo aún no tiene voteCount (p.ej. importado antiguo), usamos la nota directa
+  if (!profile.hasVotes || v <= 0) return R;
+  const m = item.mediaType === "tv" ? 50 : 120;
+  return (v / (v + m)) * R + (m / (v + m)) * C;
+}
+
+function calcMatch(item, profile) {
+  const genres = item.genres || [];
+  const ratedCount = Object.keys(state.ratings || {}).length;
+  // Con pocas valoraciones, la afinidad se modera para no inflar falsos 99%
+  const confidence = Math.min(1, ratedCount / 12);
+
+  let gScore = 0;
+  let penalty = 0;
+  if (genres.length) {
+    let sum = 0;
+    let negHits = 0;
+    let posHits = 0;
+    for (const g of genres) {
+      const gs = profile.genreScores[g] || 0;
+      sum += gs;
+      if (gs < -0.6) negHits++;
+      if (gs > 0.6) posHits++;
+    }
+    // Penalización por coincidir con géneros rechazados y exigir algo de cobertura real
+    penalty = negHits * 1.4;
+    const coverage = posHits / genres.length;
+    gScore = (sum / genres.length) * (0.65 + 0.35 * coverage);
+  } else {
+    gScore = -0.8;
+  }
+
+  const tScore = Math.max(-2, Math.min(2, profile.typeScores[item.mediaType] || 0));
+  let bonus = 0;
+  if (profile.avgYear && item.year > 1900) {
+    const diff = Math.abs(item.year - profile.avgYear);
+    bonus += Math.max(-5, 3 - diff * 0.2);
+  }
+
+  // Señal de palabras clave y sagas (título + sinopsis) sin coste extra de red
+  let kwBonus = 0;
+  const kws = extractKeywords(item);
+  if (kws.length) {
+    let kwSum = 0;
+    for (const kw of kws) kwSum += (profile.keywordScores[kw] || 0);
+    kwBonus = Math.max(-1.6, Math.min(1.6, kwSum / Math.sqrt(kws.length) * 1.4));
+  }
+
+  // Compresión sigmoidal suave para evitar saturación en 99%
+  const rawSignal = (gScore * 1.15 - penalty) + kwBonus + tScore * 0.45 + bonus * 0.2;
+  const sig = 1 / (1 + Math.exp(-rawSignal * 0.55));
+  const blended = 0.5 * (1 - confidence) + sig * confidence;
+
+  // Penalización extra si el título tiene algún género fuertemente rechazado
+  const hardNeg = genres.some(g => (profile.genreScores[g] || 0) < -2.2) ? 0.72 : 1;
+  return Math.max(5, Math.min(97, Math.round(blended * hardNeg * 100)));
+}
+
+function calcHybridScore(item, match, adjRating) {
+  const a = match / 100;
+  const q = Math.max(0, Math.min(1, adjRating / 10));
+  return 0.45 * a + 0.40 * q + 0.15 * (a * q);
+}
+
+function populateFilters(force = false) {
+  if (!force && _filtersPopulated) return;
+  _filtersPopulated = true;
+  const gSel = document.getElementById("genreFilter");
+  const set = new Set(["Ciencia ficción", "Fantasía", "Terror"]);
+  for (const item of state.catalog) for (const g of (item.genres || [])) set.add(g);
+  const pinned = ["Ciencia ficción", "Fantasía", "Terror"];
+  const others = Array.from(set).filter(g => !pinned.includes(g))
+    .sort((a,b) => a.localeCompare(b, "es"));
+  const ordered = [...pinned, ...others];
+  gSel.innerHTML = `<option value="all">Todos los géneros</option>` + ordered.map(g => {
+    const label = (g === "Ciencia ficción" || g === "Terror") ? "★ " + escapeHtml(g) : escapeHtml(g);
+    return `<option value="${escapeHtml(g)}">${label}</option>`;
+  }).join("");
+  const valid = ordered.includes(state.genreFilter);
+  gSel.value = valid ? state.genreFilter : "all";
+  if (!valid) state.genreFilter = "all";
+  const ySel = document.getElementById("yearFilter");
+  if (ySel) ySel.value = state.yearFilter || "all";
+}
+
+function renderOrangeChannelsInfo() {
+  const el = document.getElementById("orangeChannelsList");
+  if (!el) return;
+  el.innerHTML = ORANGE_TV_CHANNELS.map(name => `<span class="orange-tag">${escapeHtml(name)}</span>`).join("");
+}
+
+function updateStatusPill() {
+  const pill = document.getElementById("statusPill");
+  if (state.tmdbKey && state.lastSync) {
+    const d = new Date(state.lastSync).toLocaleDateString("es-ES");
+    pill.textContent = `TMDB · ${state.catalog.length} tít. · ${d}`;
+    pill.classList.add("live");
+  } else if (state.tmdbKey) {
+    pill.textContent = "TMDB listo";
+    pill.classList.remove("live");
+  } else {
+    pill.textContent = "Modo Demo";
+    pill.classList.remove("live");
+  }
+}
+
+function renderProfileKeywords(profile) {
+  const el = document.getElementById("kwProfileBar");
+  if (!el) return;
+  const entries = Object.entries(profile.keywordScores || {});
+  if (!entries.length) {
+    el.innerHTML = `<span>Palabras clave del perfil: valora títulos para generar afinidad léxica.</span>`;
+    return;
+  }
+  const topPos = entries.filter(([, v]) => v > 0.15).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const topNeg = entries.filter(([, v]) => v < -0.25).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  const chips = [
+    ...topPos.map(([k, v]) => `<button type="button" class="kw-chip pos" data-kw="${escapeHtml(k)}" title="Peso ${v.toFixed(2)} · Filtrar por palabra">+ ${escapeHtml(k)}</button>`),
+    ...topNeg.map(([k, v]) => `<button type="button" class="kw-chip neg" data-kw="${escapeHtml(k)}" title="Peso ${v.toFixed(2)} · Filtrar por palabra">− ${escapeHtml(k)}</button>`)
+  ];
+  if (!chips.length) {
+    el.innerHTML = `<span>Palabras clave del perfil: sin señales destacadas todavía.</span>`;
+    return;
+  }
+  el.innerHTML = `<span>Palabras clave de tu perfil:</span>` + chips.join("");
+}
+
+function getFilteredItems() {
+  const profile = buildUserProfile();
+  const q = state.search.trim().toLowerCase();
+  const tab = state.tab;
+  const out = [];
+  for (const item of state.catalog) {
+    if (state.freeOnly && item.free === false) continue;
+    if (state.typeFilter !== "all" && item.mediaType !== state.typeFilter) continue;
+    if (state.platformFilter !== "all" && !(item.platforms || []).includes(state.platformFilter)) continue;
+    if (state.genreFilter !== "all" && !(item.genres || []).includes(state.genreFilter)) continue;
+    if (state.yearFilter && state.yearFilter !== "all") {
+      const y = Number(item.year) || 0;
+      if (state.yearFilter === "2020+" && y < 2020) continue;
+      if (state.yearFilter === "2010s" && (y < 2010 || y > 2019)) continue;
+      if (state.yearFilter === "2000s" && (y < 2000 || y > 2009)) continue;
+      if (state.yearFilter === "1990s" && (y < 1990 || y > 1999)) continue;
+      if (state.yearFilter === "pre1990" && (y === 0 || y >= 1990)) continue;
+    }
+    if (q) {
+      const t = (item.title || "").toLowerCase();
+      const o = (item.overview || "").toLowerCase();
+      if (!t.includes(q) && !o.includes(q)) continue;
+    }
+    const isHidden = Boolean(state.hidden[item.id]);
+    const isRated = Boolean(state.ratings[item.id]);
+    if (tab === "recs" && (isHidden || isRated)) continue;
+    if (tab === "explore" && isHidden) continue;
+    if (tab === "hidden" && !isHidden) continue;
+    if (tab === "settings") continue;
+    const match = calcMatch(item, profile);
+    const adjRating = calcBayesianRating(item, profile);
+    const hybrid = calcHybridScore(item, match, adjRating);
+    out.push({ item, match, adjRating, hybrid });
+  }
+  out.sort((a,b) => {
+    if (state.sortFilter === "hybrid") return b.hybrid - a.hybrid || b.adjRating - a.adjRating;
+    if (state.sortFilter === "match") return b.match - a.match || b.adjRating - a.adjRating;
+    if (state.sortFilter === "year") return (b.item.year||0) - (a.item.year||0) || b.adjRating - a.adjRating;
+    return b.adjRating - a.adjRating || b.match - a.match;
+  });
+  return out;
+}
+
+let _pendingItems = [];
+let _renderedCount = 0;
+let _sentinelObserver = null;
+
+function initSentinel() {
+  const sentinel = document.getElementById("gridSentinel");
+  if (!sentinel || _sentinelObserver) return;
+  if (!("IntersectionObserver" in window)) return;
+  _sentinelObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) renderNextPage();
+  }, { rootMargin: "1200px" });
+  _sentinelObserver.observe(sentinel);
+}
+
+function renderNextPage() {
+  if (_renderedCount >= _pendingItems.length) return;
+  const slice = _pendingItems.slice(_renderedCount, _renderedCount + PAGE_SIZE);
+  if (!slice.length) return;
+  const grid = document.getElementById("contentGrid");
+  grid.insertAdjacentHTML("beforeend", slice.map(renderCard).join(""));
+  _renderedCount += slice.length;
+  const sentinel = document.getElementById("gridSentinel");
+  if (sentinel) {
+    sentinel.style.display = _renderedCount >= _pendingItems.length ? "none" : "block";
+  }
+}
+
+function renderCard({ item, match, adjRating }) {
+  const r = state.ratings[item.id];
+  const h = state.hidden[item.id];
+  const freeBadge = item.free === false
+    ? `<span class="badge rent">Alquiler</span>`
+    : `<span class="badge free">Suscripción</span>`;
+  const emoji = item.mediaType === "tv" ? "📺" : "🎬";
+  const posterHtml = item.poster
+    ? `<img class="poster" src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=\\'poster\\'>${emoji}</div>'" />`
+    : `<div class="poster">${emoji}</div>`;
+  const platBadges = (item.platforms || []).map(p =>
+    `<span class="badge p-${escapeHtml(p)}">${escapeHtml(platformLabel(p))}</span>`).join("");
+  const typeBadge = item.mediaType === "tv"
+    ? `<span class="badge tv">Serie</span>` : `<span class="badge movie">Película</span>`;
+  const matchBadge = state.tab === "recs" ? `<span class="badge match" title="Afinidad con tu perfil">${match}% perfil</span>` : "";
+  const genreBadges = (item.genres || []).slice(0, 3).map(g => {
+    if (g === "Ciencia ficción") return `<span class="badge scifi">Ciencia ficción</span>`;
+    if (g === "Fantasía") return `<span class="badge fantasy">Fantasía</span>`;
+    return `<span class="badge">${escapeHtml(g)}</span>`;
+  }).join("");
+
+  const actionHtml = state.tab === "hidden"
+    ? `<div class="btn-row-2" style="grid-template-columns:1fr;">
+         <button class="act-btn" data-restore="${escapeHtml(item.id)}">Restaurar (${h === "not_available" ? "No disponible" : "No quiero"})</button>
+       </div>`
+    : `<div class="btn-row">
+         <button class="act-btn ${r === "loved" ? "active-loved" : ""}" data-rate="${escapeHtml(item.id)}" data-val="loved">♥ Me gusta</button>
+         <button class="act-btn ${r === "liked" ? "active-liked" : ""}" data-rate="${escapeHtml(item.id)}" data-val="liked">👍 OK</button>
+         <button class="act-btn ${r === "disliked" ? "active-disliked" : ""}" data-rate="${escapeHtml(item.id)}" data-val="disliked">👎 No</button>
+         <button class="act-btn ${r === "watched" ? "active-watched" : ""}" data-rate="${escapeHtml(item.id)}" data-val="watched">✓ Vista</button>
+       </div>
+       <div class="btn-row-2">
+         <button class="act-btn warn" data-hide="${escapeHtml(item.id)}" data-reason="not_available">No disponible</button>
+         <button class="act-btn warn" data-hide="${escapeHtml(item.id)}" data-reason="not_interested">No interesa</button>
+       </div>`;
+
+  return `
+    <article class="card">
+      <div class="card-top">
+        ${posterHtml}
+        <div class="card-meta">
+          <div class="card-title">${escapeHtml(item.title)}</div>
+          <div class="badges">
+            ${typeBadge}
+            <span class="badge rating">★ ${Number(item.rating||0).toFixed(1)}</span>
+            ${matchBadge}
+            ${freeBadge}
+            ${platBadges}
+          </div>
+          <div class="badges">${genreBadges}</div>
+          <div class="card-sub">${item.year || "—"}</div>
+          <p class="card-overview">${escapeHtml(item.overview || "Sin sinopsis disponible.")}</p>
+        </div>
+      </div>
+      <div class="card-actions">${actionHtml}</div>
+    </article>`;
+}
+
+function render(opts = {}) {
+  const preserveScroll = opts.preserveScroll !== false;
+  const scrollY = preserveScroll ? window.scrollY : 0;
+
+  document.querySelectorAll(".tab-btn").forEach(btn =>
+    btn.classList.toggle("active", btn.dataset.tab === state.tab));
+  document.querySelectorAll("#typeToggle button").forEach(btn =>
+    btn.classList.toggle("active", btn.dataset.type === state.typeFilter));
+
+  const isSettings = state.tab === "settings";
+  document.body.classList.toggle("settings-mode", isSettings);
+
+  updateStatusPill();
+  populateFilters();
+
+  if (isSettings) {
+    document.getElementById("tmdbKeyInput").value = state.tmdbKey || "";
+    document.getElementById("omdbKeyInput").value = state.omdbKey || "";
+    document.getElementById("maxPagesSelect").value = String(state.maxPages || 30);
+    document.getElementById("minVotesSelect").value = String(state.minVotes ?? 10);
+    document.getElementById("updateDaysInput").value = state.updateDays || 7;
+    document.getElementById("freeOnlyToggle").checked = Boolean(state.freeOnly);
+    renderOrangeChannelsInfo();
+    return;
+  }
+
+  const profile = buildUserProfile();
+  renderProfileKeywords(profile);
+  const items = getFilteredItems();
+  const totalRated = Object.keys(state.ratings).length;
+  const totalHidden = Object.keys(state.hidden).length;
+  document.getElementById("statsRow").innerHTML =
+    `<span><strong>${items.length}</strong> de ${state.catalog.length} títulos</span>` +
+    `<span>Valoradas: ${totalRated} · Ocultas: ${totalHidden}</span>`;
+
+  const grid = document.getElementById("contentGrid");
+  const sentinel = document.getElementById("gridSentinel");
+
+  if (!items.length) {
+    const hasActiveFilter = state.typeFilter !== "all" || state.platformFilter !== "all" ||
+      state.genreFilter !== "all" || (state.yearFilter && state.yearFilter !== "all") || state.search.trim() !== "";
+    const recsHint = state.tab === "recs" && totalRated > 0
+      ? `<br><small>Las ${totalRated} valoradas se ocultan en Recomendaciones. Prueba en <strong>Explorar</strong>.</small>`
+      : "";
+    const resetBtn = hasActiveFilter
+      ? `<div><button type="button" class="secondary-btn" id="resetFiltersBtn">Limpiar filtros</button></div>`
+      : "";
+    grid.innerHTML = `<div class="empty">Sin resultados (${state.catalog.length} títulos en catálogo).${recsHint}${resetBtn}</div>`;
+    if (sentinel) sentinel.style.display = "none";
+    return;
+  }
+
+  _pendingItems = items;
+  _renderedCount = 0;
+  grid.innerHTML = "";
+  if (sentinel) sentinel.style.display = "block";
+  renderNextPage();
+
+  if (preserveScroll) {
+    requestAnimationFrame(() => window.scrollTo(0, scrollY));
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function fetchDiscoverAllPages(mediaType, provider, key, maxPages, minVotes, signal, onProgress, extraParams = "") {
+  const results = [];
+  const monetization = state.freeOnly ? "&with_watch_monetization_types=flatrate|free|ads" : "";
+  const votesParam = minVotes > 0 ? `&vote_count.gte=${minVotes}` : "";
+  const providerParam = Array.isArray(provider.ids) ? provider.ids.join("|") : provider.id;
+  const isJwt = key.startsWith("eyJ");
+  const headers = isJwt ? { Authorization: `Bearer ${key}` } : {};
+  let totalPages = 1;
+  const maxP = Math.min(maxPages, 500);
+  for (let page = 1; page <= Math.min(maxP, totalPages); page++) {
+    if (signal.aborted) break;
+    const authParam = isJwt ? "" : `api_key=${encodeURIComponent(key)}&`;
+    const url = `https://api.themoviedb.org/3/discover/${mediaType}?${authParam}language=es-ES&watch_region=ES&with_watch_providers=${encodeURIComponent(providerParam)}${monetization}${votesParam}${extraParams}&sort_by=popularity.desc&page=${page}`;
+    const res = await fetch(url, { signal, headers });
+    if (res.status === 429) { await sleep(1200); page--; continue; }
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      throw new Error(`TMDB ${res.status}${errText ? `: ${errText.slice(0,120)}` : ""}`);
+    }
+    const data = await res.json();
+    totalPages = data.total_pages || 1;
+    (data.results || []).forEach(r => results.push(r));
+    onProgress(provider.label, mediaType, page, Math.min(maxP, totalPages), results.length);
+    if (page % 6 === 0) await sleep(150);
+  }
+  return results;
+}
+
+async function syncCatalog() {
+  const key = state.tmdbKey.trim();
+  const log = document.getElementById("syncLog");
+  const cancelBtn = document.getElementById("cancelSyncBtn");
+  if (!key) { showToast("Primero pega tu API Key de TMDB"); return; }
+
+  syncAbort = new AbortController();
+  cancelBtn.style.display = "inline-block";
+
+  const providers = [
+    { slug:"netflix", label:"Netflix", id:8 },
+    { slug:"movistar", label:"Movistar+", id:149 },
+    { slug:"orange", label:"Orange TV", ids: ORANGE_TMDB_PROVIDERS }
+  ];
+  const map = new Map();
+  const maxPages = parseIntOr(state.maxPages, 30, 1, 500);
+  const minVotes = parseIntOr(state.minVotes, 10, 0, 10000);
+  const syncBtn = document.getElementById("syncBtn");
+  const errors = [];
+  syncBtn.disabled = true;
+  log.textContent = "Conectando con TMDB...";
+
+  try {
+    // 1) Catálogo general por popularidad
+    for (const p of providers) {
+      for (const mediaType of ["movie","tv"]) {
+        if (syncAbort.signal.aborted) break;
+        let list = [];
+        try {
+          list = await fetchDiscoverAllPages(mediaType, p, key, maxPages, minVotes, syncAbort.signal,
+            (label, mType, page, total, count) => {
+              log.textContent = `${label} (${mType === "tv" ? "Series" : "Películas"}): pág ${page}/${total} · ${map.size + count}`;
+            });
+        } catch (e) {
+          if (e.name === "AbortError") break;
+          errors.push(`${p.label}/${mediaType}: ${e.message}`);
+        }
+        for (const raw of list) {
+          const id = `${mediaType === "tv" ? "t" : "m"}-${raw.id}`;
+          const genres = normalizeGenres(raw.genre_ids, null);
+          if (!map.has(id)) {
+            map.set(id, {
+              id, mediaType,
+              title: raw.title || raw.name || "Sin título",
+              year: Number(((raw.release_date || raw.first_air_date || "").slice(0,4))) || 0,
+              rating: Number((raw.vote_average || 0).toFixed(1)),
+              voteCount: Number(raw.vote_count || 0),
+              ratingSource: "TMDB", genres,
+              platforms: [p.slug], free: state.freeOnly,
+              overview: raw.overview || "",
+              poster: raw.poster_path ? `${TMDB_IMG}${raw.poster_path}` : ""
+            });
+          } else {
+            const existing = map.get(id);
+            if (!existing.platforms.includes(p.slug)) existing.platforms.push(p.slug);
+          }
+        }
+      }
+    }
+
+    // 2) Refuerzo específico de Terror (películas: género 27) para asegurar que nunca falten títulos
+    for (const p of providers) {
+      if (syncAbort.signal.aborted) break;
+      try {
+        const horrorPages = Math.min(maxPages, 5);
+        const list = await fetchDiscoverAllPages("movie", p, key, horrorPages, Math.min(minVotes, 5), syncAbort.signal,
+          (label, mType, page, total, count) => {
+            log.textContent = `${label} · Terror (Películas): pág ${page}/${total} · ${map.size + count}`;
+          }, "&with_genres=27");
+        for (const raw of list) {
+          const id = `m-${raw.id}`;
+          const genres = normalizeGenres(raw.genre_ids, ["Terror"]);
+          if (!map.has(id)) {
+            map.set(id, {
+              id, mediaType: "movie",
+              title: raw.title || raw.name || "Sin título",
+              year: Number(((raw.release_date || raw.first_air_date || "").slice(0,4))) || 0,
+              rating: Number((raw.vote_average || 0).toFixed(1)),
+              voteCount: Number(raw.vote_count || 0),
+              ratingSource: "TMDB", genres,
+              platforms: [p.slug], free: state.freeOnly,
+              overview: raw.overview || "",
+              poster: raw.poster_path ? `${TMDB_IMG}${raw.poster_path}` : ""
+            });
+          } else {
+            const existing = map.get(id);
+            if (!existing.platforms.includes(p.slug)) existing.platforms.push(p.slug);
+            if (!existing.genres.includes("Terror")) existing.genres.push("Terror");
+          }
+        }
+      } catch (e) {
+        if (e.name !== "AbortError") errors.push(`${p.label}/terror: ${e.message}`);
+      }
+    }
+
+    if (map.size > 0) {
+      const entries = Array.from(map.values());
+      const isJwt = key.startsWith("eyJ");
+      const headers = isJwt ? { Authorization: `Bearer ${key}` } : {};
+      const authParam = isJwt ? "" : `api_key=${encodeURIComponent(key)}&`;
+
+
+      const ids = new Set(entries.map(i => i.id));
+      for (const k of Object.keys(state.ratings)) if (!ids.has(k)) delete state.ratings[k];
+      for (const k of Object.keys(state.hidden)) if (!ids.has(k)) delete state.hidden[k];
+
+      state.catalog = entries;
+      state.lastSync = new Date().toISOString();
+      _filtersPopulated = false;
+      const saved = await saveState(true);
+      const backend = saved.catalogSaved === "indexeddb" ? "IndexedDB"
+                    : saved.catalogSaved === "localstorage" ? "localStorage (IDB no disponible)"
+                    : "memoria (no persistido)";
+      const warn = errors.length ? ` (Avisos: ${errors.join(" | ")})` : "";
+      log.textContent = `Completado: ${state.catalog.length} títulos (guardado en ${backend}).${warn}`;
+      showToast(`Catálogo actualizado: ${state.catalog.length} títulos`);
+      render({ preserveScroll: false });
+    } else {
+      log.textContent = errors.length
+        ? `Sin resultados. Detalle: ${errors.join(" | ")}`
+        : "Sin resultados con los filtros actuales.";
+    }
+  } catch (err) {
+    log.textContent = `Error al sincronizar: ${err.message}`;
+  } finally {
+    syncBtn.disabled = false;
+    cancelBtn.style.display = "none";
+    syncAbort = null;
+  }
+}
+
+document.getElementById("kwProfileBar").addEventListener("click", e => {
+  const chip = e.target.closest("[data-kw]");
+  if (!chip) return;
+  const kw = chip.dataset.kw;
+  state.search = state.search === kw ? "" : kw;
+  document.getElementById("searchInput").value = state.search;
+  saveMetaState();
+  render({ preserveScroll: false });
+});
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  state.tab = btn.dataset.tab;
+  saveMetaState();
+  render({ preserveScroll: false });
+});
+
+document.getElementById("filtersToggle").addEventListener("click", () => {
+  const bar = document.getElementById("filtersBar");
+  const open = bar.classList.toggle("open");
+  document.getElementById("filtersToggle").setAttribute("aria-expanded", String(open));
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    const bar = document.getElementById("filtersBar");
+    if (bar.classList.contains("open")) {
+      bar.classList.remove("open");
+      document.getElementById("filtersToggle").setAttribute("aria-expanded", "false");
+    }
+  }
+});
+
+document.getElementById("typeToggle").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  state.typeFilter = btn.dataset.type;
+  saveMetaState();
+  render({ preserveScroll: false });
+});
+
+["platformFilter","genreFilter","yearFilter","sortFilter"].forEach(id => {
+  document.getElementById(id).addEventListener("change", e => {
+    state[id] = e.target.value;
+    saveMetaState();
+    render({ preserveScroll: false });
+  });
+});
+
+const onSearch = debounce(() => {
+  saveMetaState();
+  render({ preserveScroll: false });
+}, 200);
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.search = e.target.value;
+  onSearch();
+});
+
+document.getElementById("contentGrid").addEventListener("click", e => {
+  const rateBtn = e.target.closest("[data-rate]");
+  if (rateBtn) {
+    const id = rateBtn.dataset.rate;
+    const val = rateBtn.dataset.val;
+    if (state.ratings[id] === val) delete state.ratings[id];
+    else state.ratings[id] = val;
+    saveMetaState();
+    render({ preserveScroll: true });
+    return;
+  }
+  const hideBtn = e.target.closest("[data-hide]");
+  if (hideBtn) {
+    state.hidden[hideBtn.dataset.hide] = hideBtn.dataset.reason;
+    saveMetaState();
+    showToast("Ocultado");
+    render({ preserveScroll: true });
+    return;
+  }
+  const restoreBtn = e.target.closest("[data-restore]");
+  if (restoreBtn) {
+    delete state.hidden[restoreBtn.dataset.restore];
+    saveMetaState();
+    showToast("Restaurado");
+    render({ preserveScroll: true });
+    return;
+  }
+  if (e.target.closest("#resetFiltersBtn")) {
+    state.typeFilter = "all";
+    state.platformFilter = "all";
+    state.genreFilter = "all";
+    state.yearFilter = "all";
+    state.search = "";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("typeToggle").querySelectorAll("button").forEach(b =>
+      b.classList.toggle("active", b.dataset.type === "all"));
+    document.getElementById("platformFilter").value = "all";
+    document.getElementById("genreFilter").value = "all";
+    document.getElementById("yearFilter").value = "all";
+    saveMetaState();
+    render({ preserveScroll: false });
+  }
+});
+
+document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+  state.tmdbKey = document.getElementById("tmdbKeyInput").value.trim();
+  state.omdbKey = document.getElementById("omdbKeyInput").value.trim();
+  state.maxPages = parseIntOr(document.getElementById("maxPagesSelect").value, 30, 1, 500);
+  state.minVotes = parseIntOr(document.getElementById("minVotesSelect").value, 10, 0, 10000);
+  state.updateDays = parseIntOr(document.getElementById("updateDaysInput").value, 7, 1, 30);
+  state.freeOnly = document.getElementById("freeOnlyToggle").checked;
+  saveMetaState();
+  showToast("Configuración guardada");
+  updateStatusPill();
+});
+
+document.getElementById("syncBtn").addEventListener("click", () => {
+  state.tmdbKey = document.getElementById("tmdbKeyInput").value.trim();
+  state.omdbKey = document.getElementById("omdbKeyInput").value.trim();
+  state.maxPages = parseIntOr(document.getElementById("maxPagesSelect").value, 30, 1, 500);
+  state.minVotes = parseIntOr(document.getElementById("minVotesSelect").value, 10, 0, 10000);
+  state.updateDays = parseIntOr(document.getElementById("updateDaysInput").value, 7, 1, 30);
+  state.freeOnly = document.getElementById("freeOnlyToggle").checked;
+  saveMetaState();
+  syncCatalog();
+});
+
+document.getElementById("cancelSyncBtn").addEventListener("click", () => {
+  if (syncAbort) syncAbort.abort();
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "cinematch-backup.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+document.getElementById("importInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!isPlainObject(data)) throw new Error("Formato inválido");
+      state = sanitizeState(data);
+      _filtersPopulated = false;
+      _affinityCache = null;
+      await saveState(true);
+      showToast("Datos importados");
+      render({ preserveScroll: false });
+    } catch (err) {
+      showToast("JSON no válido: " + err.message);
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("clearCacheBtn").addEventListener("click", async () => {
+  state.catalog = getDemoCatalog();
+  state.lastSync = null;
+  _filtersPopulated = false;
+  _affinityCache = null;
+  await saveState(true);
+  showToast("Catálogo demo restaurado");
+  render({ preserveScroll: false });
+});
+
+(async function init() {
+  initSentinel();
+
+  const timeout = new Promise(resolve => setTimeout(() => resolve(null), 3000));
+  let loadedCat = await Promise.race([idbGetCatalog(), timeout]);
+
+  if (!loadedCat || !loadedCat.length) {
+    try {
+      const rawFallback = localStorage.getItem(STORAGE_KEY + "_cat");
+      if (rawFallback) {
+        const parsed = JSON.parse(rawFallback);
+        if (Array.isArray(parsed) && parsed.length) loadedCat = parsed;
+      }
+    } catch {}
+  }
+
+  if (loadedCat && loadedCat.length) {
+    state.catalog = loadedCat.map(sanitizeItem).filter(Boolean);
+    if (!state.catalog.length) state.catalog = getDemoCatalog();
+    _filtersPopulated = false;
+    _affinityCache = null;
+  }
+
+  render({ preserveScroll: false });
+
+  if (state.tmdbKey && state.lastSync) {
+    const days = (Date.now() - new Date(state.lastSync).getTime()) / (1000 * 60 * 60 * 24);
+    if (days >= (state.updateDays || 7)) syncCatalog();
+  }
+})();
+</script>
+</body>
+</html>

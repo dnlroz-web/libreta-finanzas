@@ -1,0 +1,32 @@
+{
+  "name": "Libreta · Finanzas",
+  "short_name": "Libreta €",
+  "description": "Finanzas domésticas, presupuesto, recurrentes e inversiones en local.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf9f7",
+  "theme_color": "#18181b",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%2318181b'/%3E%3Ccircle cx='96' cy='96' r='64' fill='none' stroke='%232d6a4f' stroke-width='6' opacity='0.55'/%3E%3Ctext x='96' y='125' text-anchor='middle' font-family='Georgia, serif' font-size='96' font-weight='600' fill='%23faf9f7'%3E%E2%82%AC%3C/text%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
